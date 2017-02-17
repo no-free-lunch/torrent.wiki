@@ -18,3 +18,14 @@ pip2 install --upgrade tensorflow keras sklearn
 ```
 
 [Jupyterのアドレス](http://localhost:8888/)
+
+やっぱりホストとファイル共有したいので  
+いったんここまでやったコンテナをイメージにして
+```
+docker commit my_container mycontainer_image
+```
+共有するパス指定（コンテナの中のJupyterは/rootをカレントにしている）
+```
+docker run -d -p 8888:8888 -v /Path/to/no_free_lunch:/root --name my_container2 mycontainer_image
+```
+
